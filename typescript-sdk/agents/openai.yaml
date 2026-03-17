@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minswap TypeScript SDK"
+  short_description: "Use @minswap/sdk in TypeScript apps"
+  default_prompt: "Use $typescript-sdk to integrate @minswap/sdk into my TypeScript project."
