@@ -6,6 +6,8 @@
 - Read-only Maestro setup
 - Quote a V2 pool price
 - Use pure calculation helpers
+- Build a V1 swap transaction
+- Build a stableswap order
 - Build a V2 swap transaction
 
 ## Read-Only Blockfrost Setup
@@ -82,6 +84,92 @@ const minimumAmountOut = calculateAmountWithSlippageTolerance({
 ```
 
 For V1-style math, use helpers such as `calculateSwapExactIn`, `calculateSwapExactOut`, `calculateDeposit`, and `calculateWithdraw`.
+
+## Build A V1 Swap Transaction
+
+```ts
+import {
+  ADA,
+  Asset,
+  Dex,
+  calculateSwapExactIn,
+} from "@minswap/sdk";
+
+const assetOut = Asset.fromString(
+  "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e"
+);
+
+const pool = await adapter.getV1PoolById({
+  id: "<pool-id>",
+});
+if (!pool) {
+  throw new Error("Pool not found");
+}
+
+const amountIn = 10_000_000n;
+const { amountOut } = calculateSwapExactIn({
+  amountIn,
+  reserveIn: pool.reserveA,
+  reserveOut: pool.reserveB,
+});
+
+const minimumAmountOut = (amountOut * 80n) / 100n;
+
+const tx = await new Dex(lucid).buildSwapExactInTx({
+  sender: address,
+  availableUtxos,
+  amountIn,
+  assetIn: ADA,
+  assetOut,
+  minimumAmountOut,
+  isLimitOrder: false,
+});
+```
+
+Use `Dex` for V1 order construction when you are working with V1 pool state and want to build deposit, withdraw, zap, or swap transactions directly from a Lucid instance.
+
+## Build A Stableswap Order
+
+```ts
+import {
+  Asset,
+  StableOrder,
+  Stableswap,
+  StableswapCalculation,
+} from "@minswap/sdk";
+
+const lpAsset = Asset.fromString("<stable-pool-lp-asset>");
+const amountIn = 10n;
+
+const amountOut = StableswapCalculation.calculateSwapAmount({
+  inIndex: 0,
+  outIndex: 1,
+  amountIn,
+  amp: pool.amp,
+  multiples: config.multiples,
+  datumBalances: pool.datum.balances,
+  fee: config.fee,
+  adminFee: config.adminFee,
+  feeDenominator: config.feeDenominator,
+});
+
+const tx = await new Stableswap(lucid).createBulkOrdersTx({
+  sender: address,
+  availableUtxos,
+  options: [
+    {
+      lpAsset,
+      type: StableOrder.StepType.SWAP,
+      assetInAmount: amountIn,
+      assetInIndex: 0n,
+      assetOutIndex: 1n,
+      minimumAssetOut: amountOut,
+    },
+  ],
+});
+```
+
+Use `Stableswap` when the pool uses indexed assets and amplified stable-swap math rather than the standard V1 or V2 formulas.
 
 ## Build A V2 Swap Transaction
 

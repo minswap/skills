@@ -1,6 +1,6 @@
 ---
 name: typescript-sdk
-description: Guide for integrating and using the published `@minswap/sdk` npm package in TypeScript projects. Use when users need help installing the package, fixing ESM/runtime setup, choosing between Blockfrost and Maestro adapters, querying pools or prices, using calculation helpers, or building Minswap transactions with Lucid. Focus on the package's public npm surface and consumer workflows; ignore repo-only infrastructure such as indexer/syncer, Prisma/Postgres, Docker, and other internal tooling unless the user explicitly asks for self-hosted syncer details.
+description: Guide for integrating and using the published `@minswap/sdk` npm package in TypeScript projects. Use when users need help installing the package, fixing ESM/runtime setup, choosing between Blockfrost and Maestro adapters, querying pools or prices, using calculation helpers, or building Minswap transactions with Lucid. Focus primarily on `Dex`, `DexV2`, and `Stableswap` consumer workflows. Treat `LbeV2`, `Dao`, and `ExpiredOrderMonitor` as secondary exports to cover only when the user explicitly asks. Ignore repo-only infrastructure such as indexer/syncer, Prisma/Postgres, Docker, and other internal tooling unless the user explicitly asks for self-hosted syncer details.
 ---
 
 # TypeScript SDK
@@ -13,9 +13,12 @@ description: Guide for integrating and using the published `@minswap/sdk` npm pa
    - setup, install, or runtime issue
    - read-only pool or price query
    - pure math or quoting helper
+   - stableswap workflow
    - transaction building with Lucid
 4. Default to `BlockfrostAdapter` or `MaestroAdapter` for consumer apps.
-5. Treat `MinswapAdapter` and syncer-backed workflows as out of scope unless the user explicitly asks for self-hosted infrastructure.
+5. Treat `Dex`, `DexV2`, and `Stableswap` as the primary package workflows.
+6. Treat `LbeV2`, `Dao`, and `ExpiredOrderMonitor` as secondary exports. Mention them only when the user explicitly asks or their task clearly depends on them.
+7. Treat `MinswapAdapter` and syncer-backed workflows as out of scope unless the user explicitly asks for self-hosted infrastructure.
 
 ## Setup Rules
 
@@ -31,7 +34,10 @@ description: Guide for integrating and using the published `@minswap/sdk` npm pa
   - adapters for on-chain data access
   - calculation helpers for offline quoting
   - `Dex` and `DexV2` for transaction construction
+  - `Stableswap` and `StableswapCalculation` for stable-pool workflows
   - Lucid helper factories for backend setup
+- Prioritize examples for `Dex`, `DexV2`, and `Stableswap`.
+- Keep `LbeV2`, `Dao`, and `ExpiredOrderMonitor` short and secondary when they are needed.
 - Use `bigint` amounts in examples.
 - Keep examples minimal and task-shaped. Only show the APIs needed for the user's request.
 - When users need asset identifiers, use `ADA` for lovelace or `Asset.fromString(...)` for a policy ID plus token name.
@@ -64,12 +70,26 @@ description: Guide for integrating and using the published `@minswap/sdk` npm pa
   - `calculateAmountWithSlippageTolerance`
   - `DexV2Calculation`
 
+### Stableswap
+
+- Use [references/common-patterns.md](references/common-patterns.md) for stable-pool math and order construction examples.
+- Reach for:
+  - `Stableswap`
+  - `StableswapCalculation`
+  - `StableOrder`
+
 ### Transaction Building
 
 - Use [references/common-patterns.md](references/common-patterns.md) for Lucid-backed examples.
 - For V1 orders, use `new Dex(lucid)`.
 - For V2 orders, use `new DexV2(lucid, adapter)` and build orders via `createBulkOrdersTx(...)`.
+- For stableswap orders, use `new Stableswap(lucid)`.
 - Use `getBackendBlockfrostLucidInstance(...)` or `getBackendMaestroLucidInstance(...)` when the user wants a backend/read-only wallet setup.
+
+### Secondary Exports
+
+- Cover `LbeV2`, `Dao`, and `ExpiredOrderMonitor` only when the user explicitly asks or when the task cannot be solved with the primary workflows.
+- Keep secondary guidance shorter than the primary `Dex`, `DexV2`, and `Stableswap` guidance unless the user asks for depth.
 
 ## Scope Guardrails
 

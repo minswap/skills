@@ -20,6 +20,7 @@ Stay in scope:
 - pool and price queries
 - calculation helpers
 - Lucid-backed transaction building
+- primary workflows around `Dex`, `DexV2`, and `Stableswap`
 
 Treat these as out of scope unless the user explicitly asks for them:
 
@@ -31,6 +32,14 @@ Treat these as out of scope unless the user explicitly asks for them:
 - `docs/database-indexer.md`
 
 `MinswapAdapter` depends on self-hosted syncer infrastructure. Default to `BlockfrostAdapter` or `MaestroAdapter` for normal npm-package usage.
+
+Treat these as secondary package exports:
+
+- `LbeV2`
+- `Dao`
+- `ExpiredOrderMonitor`
+
+Cover them when the user asks for them, but keep the skill centered on `Dex`, `DexV2`, and `Stableswap`.
 
 ## Install
 
@@ -93,7 +102,8 @@ High-value exports for normal app usage:
 - Assets: `ADA`, `Asset`
 - Read-only helpers: adapter methods such as `getV1Pools`, `getV2PoolByPair`, `getV2PoolPrice`
 - Pure calculations: `calculateSwapExactIn`, `calculateSwapExactOut`, `calculateDeposit`, `calculateWithdraw`, `calculateAmountWithSlippageTolerance`, `DexV2Calculation`
-- Transaction builders: `Dex`, `DexV2`
+- Primary transaction workflows: `Dex`, `DexV2`, `Stableswap`, `StableswapCalculation`
 - Lucid helpers: `getBackendBlockfrostLucidInstance`, `getBackendMaestroLucidInstance`
+- Secondary exports: `LbeV2`, `Dao`, `ExpiredOrderMonitor`
 
 Avoid teaching imports from package internals like `@minswap/sdk/src/...` or repo files outside the published root export.
