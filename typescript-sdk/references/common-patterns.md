@@ -5,6 +5,7 @@
 - Read-only Blockfrost setup
 - Read-only Maestro setup
 - Quote a V2 pool price
+- List V1 pools
 - Use pure calculation helpers
 - Build a V1 swap transaction
 - Build a stableswap order
@@ -58,6 +59,18 @@ const [adaPerMin, minPerAda] = await adapter.getV2PoolPrice({ pool });
 ```
 
 Use `Asset.fromString("lovelace")` or the exported `ADA` constant for ADA.
+
+## List V1 Pools
+
+`getV1Pools` requires a pagination argument even for simple read-only queries.
+
+```ts
+const pools = await adapter.getV1Pools({
+  page: 1,
+  count: 10,
+  order: "asc",
+});
+```
 
 ## Use Pure Calculation Helpers
 
@@ -189,7 +202,7 @@ import {
 
 const projectId = process.env.BLOCKFROST_PROJECT_ID!;
 const address = process.env.CARDANO_ADDRESS!;
-const networkId = NetworkId.TESTNET;
+const networkId = NetworkId.MAINNET;
 const minAsset = Asset.fromString(
   "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e"
 );
@@ -197,7 +210,7 @@ const minAsset = Asset.fromString(
 const lucid = await getBackendBlockfrostLucidInstance(
   networkId,
   projectId,
-  "https://cardano-preprod.blockfrost.io/api/v0",
+  "https://cardano-mainnet.blockfrost.io/api/v0",
   address
 );
 
@@ -205,7 +218,7 @@ const adapter = new BlockfrostAdapter(
   networkId,
   new BlockFrostAPI({
     projectId,
-    network: "preprod",
+    network: "mainnet",
   })
 );
 

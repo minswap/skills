@@ -61,11 +61,13 @@ If the user imports Maestro types or clients in their own code, add:
 pnpm add @minswap/sdk @maestro-org/typescript-sdk
 ```
 
-If the user works with Lucid directly in app code, also add:
+If the user works with Lucid directly in app code, also add the JSR-mapped Lucid package:
 
 ```bash
-pnpm add @spacebudz/lucid
+pnpm add @jsr/spacebudz__lucid
 ```
+
+`@minswap/sdk` maps `@spacebudz/lucid` to the JSR package in its own dependency graph. For app code, recommend the same JSR-backed package explicitly so the user's install matches the SDK expectation.
 
 ## Runtime Caveats
 
@@ -100,7 +102,7 @@ High-value exports for normal app usage:
 - Adapters: `BlockfrostAdapter`, `MaestroAdapter`
 - Networks: `NetworkId`, `NetworkEnvironment`
 - Assets: `ADA`, `Asset`
-- Read-only helpers: adapter methods such as `getV1Pools`, `getV2PoolByPair`, `getV2PoolPrice`
+- Read-only helpers: adapter methods such as `getV1Pools` with a required pagination object, `getV2PoolByPair`, `getV2PoolPrice`
 - Pure calculations: `calculateSwapExactIn`, `calculateSwapExactOut`, `calculateDeposit`, `calculateWithdraw`, `calculateAmountWithSlippageTolerance`, `DexV2Calculation`
 - Primary transaction workflows: `Dex`, `DexV2`, `Stableswap`, `StableswapCalculation`
 - Lucid helpers: `getBackendBlockfrostLucidInstance`, `getBackendMaestroLucidInstance`
