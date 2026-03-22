@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aggregator Widget"
+  short_description: "Guide Minswap widget integration"
+  default_prompt: "Use $aggregator-widget to integrate or configure the Minswap aggregator widget in this app."
