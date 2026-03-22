@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minswap API"
+  short_description: "Guide Minswap hosted APIs"
+  default_prompt: "Use $minswap-api to work with Minswap-hosted public APIs from the documented API references."

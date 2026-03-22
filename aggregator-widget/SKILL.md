@@ -9,6 +9,10 @@ description: Integrate and configure the `@minswap/aggregator-widget` package in
 
 Integrate the Minswap aggregator widget with the smallest setup that matches the user's app: React for normal app code, or HTML import-map setup for static pages and quick demos.
 
+Use the official widget docs as the authoritative external reference:
+
+- `https://docs.minswap.org/developer/aggregator-widget`
+
 Read [references/widget-reference.md](references/widget-reference.md) when you need exact installation commands, prop details, protocol values, wallet type shape, or theming options.
 
 ## Integration Flow
